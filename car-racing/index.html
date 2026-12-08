@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Solo — One-Car Time Trial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top-left: Lap & Timing HUD -->
+    <div id="hud-timing" class="hud-panel">
+      <div class="hud-row">
+        <span class="label">TRACK</span>
+        <span id="hud-track-name" class="value accent">Apex Circuit</span>
+      </div>
+      <div class="hud-row">
+        <span class="label">LAP</span>
+        <span id="hud-lap" class="value">1 / 3</span>
+      </div>
+      <div class="hud-row">
+        <span class="label">CURRENT</span>
+        <span id="hud-current-time" class="value mono">00:00.000</span>
+      </div>
+      <div class="hud-row">
+        <span class="label">LAST LAP</span>
+        <span id="hud-last-lap" class="value mono">--:--.---</span>
+      </div>
+      <div class="hud-row">
+        <span class="label">BEST LAP</span>
+        <span id="hud-best-lap" class="value mono gold">--:--.---</span>
+      </div>
+    </div>
+
+    <!-- Top-right: Controls & Audio -->
+    <div id="hud-actions" class="hud-panel">
+      <button id="btn-sound" class="icon-btn" title="Toggle Sound (M)">🔊 Sound</button>
+      <button id="btn-restart" class="icon-btn" title="Restart Race (R)">↻ Restart</button>
+      <button id="btn-menu" class="icon-btn" title="Track Menu (Esc)">☰ Menu</button>
+    </div>
+
+    <!-- Bottom-left: Minimap -->
+    <div id="minimap-wrap" class="hud-panel">
+      <canvas id="minimap-canvas" width="160" height="160"></canvas>
+    </div>
+
+    <!-- Bottom-right: Speedometer & Nitro -->
+    <div id="hud-telemetry" class="hud-panel">
+      <div class="speed-display">
+        <span id="hud-speed" class="speed-num mono">0</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+      <div class="nitro-wrap">
+        <div class="nitro-header">
+          <span>NITRO</span>
+          <span id="hud-drift-badge" class="drift-badge">DRIFTING</span>
+        </div>
+        <div class="nitro-bar-bg">
+          <div id="hud-nitro-fill" class="nitro-bar-fill"></div>
+        </div>
+      </div>
+      <div id="hud-surface" class="surface-pill">ASPHALT</div>
+    </div>
+
+    <!-- Center Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Start / Pause / Finish Overlay -->
+    <div id="overlay" class="overlay">
+      <div class="modal">
+        <div class="modal-badge">SOLO TIME TRIAL</div>
+        <h1 id="modal-title">APEX SOLO</h1>
+        <p id="modal-subtitle">
+          Push your car to the limit. Drift corners to charge nitro and race against your own best-lap ghost.
+        </p>
+
+        <div id="finish-summary" class="finish-summary hidden">
+          <div class="summary-stat">
+            <span>TOTAL TIME</span>
+            <strong id="summary-total" class="mono">00:00.000</strong>
+          </div>
+          <div class="summary-stat">
+            <span>BEST LAP</span>
+            <strong id="summary-best" class="mono gold">00:00.000</strong>
+          </div>
+          <div class="summary-stat">
+            <span>TOP SPEED</span>
+            <strong id="summary-top-speed" class="mono">0 KM/H</strong>
+          </div>
+        </div>
+
+        <div class="track-picker">
+          <div class="section-label">SELECT TRACK</div>
+          <div id="track-cards" class="track-cards"></div>
+        </div>
+
+        <div class="controls-grid">
+          <div><kbd>W</kbd> / <kbd>↑</kbd> Accelerate</div>
+          <div><kbd>S</kbd> / <kbd>↓</kbd> Brake / Reverse</div>
+          <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Steer</div>
+          <div><kbd>Space</kbd> Handbrake Drift</div>
+          <div><kbd>Shift</kbd> Nitro Boost</div>
+          <div><kbd>R</kbd> Restart &nbsp;·&nbsp; <kbd>M</kbd> Sound</div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn hidden">RESUME</button>
+          <button id="btn-start" class="primary-btn">START RACE</button>
+          <button id="btn-clear-best" class="secondary-btn">Reset Track Record</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Touch Controls (shown on touch devices) -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div class="touch-left">
+        <button data-key="left" class="touch-btn">◀</button>
+        <button data-key="right" class="touch-btn">▶</button>
+      </div>
+      <div class="touch-right">
+        <button data-key="drift" class="touch-btn small">DRIFT</button>
+        <button data-key="nitro" class="touch-btn small accent">NITRO</button>
+        <button data-key="brake" class="touch-btn">BRAKE</button>
+        <button data-key="gas" class="touch-btn gas">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
